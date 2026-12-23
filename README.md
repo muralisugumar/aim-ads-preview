@@ -1,2 +1,5 @@
-# aim-ads-preview
-AIM ADS Media | Client website preview by Murali Sugumar
+# AIM ADS Media
+
+[View the client preview](https://muralisugumar.github.io/aim-ads-preview/)
+
+Website design and development by **Murali Sugumar**.
