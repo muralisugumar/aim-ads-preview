@@ -112,12 +112,10 @@ nav{gap:4px;font-weight:700;font-size:15px}
 .item svg,address>a>svg,summary svg{box-sizing:content-box;flex:none;background:#f1f5fa;border-radius:11px;padding:9px;width:19px;height:19px}
 .sub div .item:is(:hover,[aria-current]),#drawer .item:is(:hover,[aria-current]){background:#fff2e8}
 .item:is(:hover,[aria-current]) svg{background:var(--ink);color:#ff943c;transform:rotate(-6deg)}
-.fly{width:36px;height:36px;border-radius:50%;overflow:hidden;background:#fff0e5;transition:background .24s,transform .3s}
-.fly svg{width:18px;height:18px;color:var(--ink);stroke-width:2}
+.fly{color:var(--ink);width:36px;height:36px;border-radius:50%;overflow:hidden;background:#fff0e5;transition:background .24s,transform .3s}
+.fly>svg{width:18px;height:18px;color:inherit;stroke:currentColor;stroke-width:2;flex:none}
 .btn:has(.fly){padding:9px 10px 9px 22px}
-.btn .fly{background:#fff}
-.top .btn .fly,.hero .btn .fly,aside .fly{background:var(--ink)}
-.top .fly svg,.hero .fly svg,aside .fly svg{color:white}
+.btn .fly{background:var(--ink);color:#fff}
 :is(a,button):is(:hover,:focus-visible) .fly{transform:rotate(8deg)}
 :is(a,button):is(:hover,:focus-visible) .fly svg{transform:translate(1.5px,-1.5px)}
 @keyframes unfold{from{opacity:0;transform:translateY(-6px)}}
@@ -258,8 +256,6 @@ footer address a:nth-child(3){grid-area:auto}
  box-shadow:0 5px 14px #00153324;transition:box-shadow .22s,transform .22s
 }
 .pitch .btn{min-width:190px;justify-content:space-between}
-#quote form .btn .fly{color:white;background:var(--ink)}
-#quote form .btn .fly svg{color:inherit}
 .btn:has(.fly):hover{box-shadow:0 6px 18px #fa630530}
 .pitch-call{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:15px;font-weight:650;transition:color .2s}
 .pitch-call svg{width:18px;height:18px;color:#ffac65}
