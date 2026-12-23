@@ -15,7 +15,7 @@ toggle.onclick=()=>{
 drawer.onclose=()=>{set(toggle,false);collapse();if(toggle.offsetWidth)toggle.focus()};
 drawer.querySelector('.drawer-head button').onclick=()=>drawer.close();
 drawer.onclick=e=>{
- if(e.target.closest('a')||e.clientX<drawer.getBoundingClientRect().left)drawer.close();
+ if(e.target.closest('a')||(e.target===drawer&&e.detail>0&&e.clientX<drawer.getBoundingClientRect().left))drawer.close();
 };
 all('.sub button').forEach(b=>b.onclick=()=>set(b,b.getAttribute('aria-expanded')!=='true'));
 document.addEventListener('click',e=>{if(!e.target.closest('.sub,.toggle'))collapse()});
