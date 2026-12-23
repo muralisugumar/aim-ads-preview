@@ -1,7 +1,7 @@
 (()=>{
 const one=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 const route=location.pathname.replace(/\/$/,'')||'/';
-all('.top nav a.item').forEach(a=>{if(a.pathname===route || (route==='/' && a.pathname==='/index.html'))a.setAttribute('aria-current','page')});
+all('.top nav a.item').forEach(a=>{if(a.textContent.trim()==='Blog' && one('article.reading'))a.setAttribute('aria-current','true');else if(a.pathname===route || (route==='/' && a.pathname==='/index.html'))a.setAttribute('aria-current','page')});
 const toggle=one('.toggle'),drawer=one('#drawer');
 function set(b,v){b.setAttribute('aria-expanded',String(v))}
 function collapse(){all('.sub button').forEach(b=>set(b,false))}
