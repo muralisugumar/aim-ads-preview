@@ -95,3 +95,54 @@ if(form){
  controls.hidden=false;
  schedule();
 })();
+
+(()=>{
+ const suggestions=document.querySelector('.reading-suggestions');
+ if(suggestions){
+  let count=0;
+  const clean=p=>p.replace(/\/$/,'');
+  for(const a of suggestions.querySelectorAll('a')){
+   if(clean(a.pathname)===clean(location.pathname)||count>=2)a.remove();
+   else count++;
+  }
+  if(!count)suggestions.closest('section').hidden=true;
+ }
+ const blog=document.querySelector('.journal');
+ if(!blog)return;
+ const params=new URLSearchParams(location.search);
+ const query=(params.get('q')||'').trim();
+ blog.querySelector('input[name=q]').value=query;
+ const arrow=document.querySelector('.pitch .fly');
+ for(const item of blog.querySelectorAll('.pc-more')){
+  if(arrow&&!item.querySelector('svg'))item.replaceChildren('Read more ',arrow.cloneNode(true));
+ }
+ if(!blog.hasAttribute('data-preview'))return;
+ const category=params.get('category');
+ const posts=Array.from(blog.querySelectorAll('.pc'));
+ const matches=posts.filter(p=>(!category||category===p.dataset.category)&&p.dataset.search.toLowerCase().includes(query.toLowerCase()));
+ const size=3,total=Math.max(1,Math.ceil(matches.length/size));
+ const current=Math.min(total,Math.max(1,parseInt(params.get('page'),10)||1));
+ blog.dataset.page=String(current);
+ posts.forEach(p=>p.hidden=true);
+ const grid=blog.querySelector('.pg-grid');
+ matches.slice((current-1)*size,current*size).reverse().forEach(p=>{p.hidden=false;grid.prepend(p)});
+ blog.querySelector('.empty-posts').hidden=matches.length>0;
+ const title=document.querySelector('.banner h1');
+ if(query)title.textContent='Search results';
+ else if(category)title.textContent=matches[0]?.querySelector('.pc-cat').textContent||'Category';
+ const count=matches.length+' article'+(matches.length===1?'':'s');
+ document.querySelector('.banner p').textContent=query?count+' for “'+query+'”':count+' · Page '+current+' of '+total;
+ const pager=blog.querySelector('.pg-nav');
+ if(total<=1)return;
+ function add(label,n){
+  const disabled=n<1||n>total||n===current;
+  const el=document.createElement(disabled?'span':'a');
+  el.className='pg-btn'+(n===current?' pg-cur':disabled?' pg-dis':'');
+  if(!disabled){const url=new URL(location.href);url.searchParams.set('page',n);el.href=url.href}
+  if(n===current)el.setAttribute('aria-current','page');
+  el.textContent=label;pager.append(el)
+ }
+ add('Prev',current-1);
+ for(let n=1;n<=total;n++)add(n,n);
+ add('Next',current+1)
+})();
